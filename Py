@@ -1,0 +1,17 @@
+import socket
+
+HOST = input("Host IP: ")
+PORT = 5555
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client.connect((HOST, PORT))
+
+while True:
+    msg = client.recv(4096).decode()
+    if not msg:
+        break
+
+    print(msg, end="")
+
+    if "Enter" in msg or "Choose" in msg:
+        client.send(input().encode())
